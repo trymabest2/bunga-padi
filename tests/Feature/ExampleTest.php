@@ -34,7 +34,7 @@ class ExampleTest extends TestCase
             ->assertSee('Services &amp; Pricing Guide', false)
             ->assertSee('id="services"', false)
             ->assertSee('Diamond Package')
-            ->assertSee('images/gallery/bridal-look.png')
+            ->assertSee('images/gallery/bridal-look-akad-sunda.png')
             ->assertSee('images/gallery/wedding-day.png')
             ->assertSee('images/gallery/wisuda.png')
             ->assertSee('images/gallery/dekorasi.png')

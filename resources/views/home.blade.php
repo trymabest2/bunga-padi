@@ -379,7 +379,7 @@
                 tabs: ['Wedding Package', 'Make Up Wisuda & Yearbook', 'Attire', 'Dekorasi', 'Custom'],
                 galleries: {
                     'Wedding Package': [
-                        { title: 'Akad & Sunda', label: 'Bridal look', image: '/images/gallery/bridal-look.png' },
+                        { title: 'Akad & Sunda', label: 'Bridal look', image: '/images/gallery/bridal-look-akad-sunda.png' },
                         { title: 'Resepsi', label: 'Wedding day', image: '/images/gallery/wedding-day.png' },
                         { title: 'Make Up Wisuda', label: 'Graduation', image: '/images/gallery/wisuda.png' },
                         { title: 'Dekorasi', label: 'Celebration', image: '/images/gallery/dekorasi.png' },
