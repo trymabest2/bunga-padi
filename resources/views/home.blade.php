@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F7FAFE">
     <meta name="description" content="Sanggar Rias Bunga Padi — Arum Safitri Make Up Artist Wonosobo. Rias pengantin, wisuda, yearbook, busana dan dekorasi sejak 2015.">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Sanggar Rias Bunga Padi — Arum Safitri, Wonosobo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +49,9 @@
         .image-cover { object-fit: cover; }
         .thin-scrollbar::-webkit-scrollbar { display: none; }
         .thin-scrollbar { scrollbar-width: none; }
+        .faq-chat-scroll { scrollbar-width: thin; scrollbar-color: #98A89B transparent; }
+        .faq-chat-scroll::-webkit-scrollbar { width: 5px; }
+        .faq-chat-scroll::-webkit-scrollbar-thumb { background: #98A89B; border-radius: 999px; }
         html { scroll-padding-top: 6rem; }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -407,48 +411,7 @@
                     { title: 'Pelaminan Jawa Klasik', image: '/images/gallery/pelaminan-jawa.png' },
                     { title: 'Pelaminan Rustic Elegan', image: '/images/gallery/pelaminan-rustic.png' }
                 ],
-                packages: [
-                    {
-                        name: 'Diamond Package', price: 'IDR 16.500.000', tag: 'Complete celebration', featured: true,
-                        summary: 'Paket lengkap untuk rangkaian perayaan yang ingin terasa praktis dan menyeluruh.',
-                        highlights: ['Rias & busana pengantin 3 kali ganti', 'Dekorasi, dokumentasi & tenda', 'Orgen, artis, MC & sound system'],
-                        details: [
-                            { title: 'Pengantin', items: ['Make up Pengantin', 'Busana 3 kali ganti (pilih bebas)', 'Fresh melati hijab', 'Bapak Ibu besan 4', 'Domas Cewek 4 Cowok 4', 'Pengipas 2', 'Free hena', 'Free Nail Art', 'Free Softlens'] },
-                            { title: 'Dekorasi', items: ['Pelaminan 6m', 'Artificial Flower mix fresh', '1 set kursi pelaminan', 'Welcome gate', 'Mini Garden/Taman', '2 stand foto'] },
-                            { title: 'Dokumentasi', items: ['Foto Unlimited', '100-150 file edit', '100 file cetak', '7 jam kerja', 'All file'] },
-                            { title: 'Tenda & Perlengkapan', items: ['1 set 6x12m', 'Plafon balon + geber', 'Panggung dekorasi 6x3m', 'Panggung orgen 3x2m', 'Gerabah 100', 'Panstop 10', 'Tremos nasi 2', 'Waterjug 2', 'Meja panjang 8', 'Gubukan 3', 'Kursi+cover 100'] },
-                            { title: 'Entertainment & Free', items: ['Orgen 1 hari', 'Artis/penyanyi 2', 'Kendang', 'MC', 'Sound sistem 1 hari', 'Free MC adat panggih', 'Free acara adat', 'Free dukun manten'] }
-                        ]
-                    },
-                    {
-                        name: 'Gold Package', price: 'IDR 9.500.000', tag: 'Graceful celebration', featured: false,
-                        summary: 'Pilihan seimbang dengan sentuhan rias, dekorasi, dan dokumentasi.',
-                        highlights: ['Rias & busana pengantin 3 kali ganti', 'Dekorasi pelaminan & mini garden', 'Dokumentasi foto lengkap'],
-                        details: [
-                            { title: 'Pengantin', items: ['Make up Pengantin', 'Busana 3 kali ganti (pilih bebas)', 'Fresh melati hijab', 'Bapak Ibu besan 4', 'Domas Cewek 4 Cowok 4', 'Pengipas 2', 'Free hena (tempel)', 'Free Nail Art', 'Free Softlens'] },
-                            { title: 'Dekorasi', items: ['Pelaminan 6m', 'Artificial Flower mix fresh', 'Welcome gate', 'Mini Garden/Taman', '2 stand foto'] },
-                            { title: 'Dokumentasi', items: ['Foto Unlimited', '100-150 file edit', '100 file cetak', '7 jam kerja', 'All file'] },
-                            { title: 'Free', items: ['MC adat panggih', 'Acara adat', 'Dukun manten'] }
-                        ]
-                    },
-                    {
-                        name: 'Platinum Package', price: 'IDR 5.500.000', tag: 'Bridal essentials', featured: false,
-                        summary: 'Rias dan pilihan busana untuk pengantin serta keluarga terdekat.',
-                        highlights: ['Kebaya akad & gaun resepsi', 'Rias ibu & besan', 'Pager Ayu 4 set kebaya'],
-                        details: [
-                            { title: 'Pengantin', items: ['Make up pengantin', '1 set kebaya akad & jas/beskap akad', '1 set gaun resepsi & jas', 'Fresh melati hijab premium', 'Free hena putih', 'Free nail art', 'Free new softlens'] },
-                            { title: 'Keluarga & Pendamping', items: ['Make up ibu & besan', 'Set kebaya ibu & besan', 'Set baju bapak & besan', 'Pager Ayu 4 (4 set kebaya)'] }
-                        ]
-                    },
-                    {
-                        name: 'Silver Package', price: 'IDR 3.000.000', tag: 'Intimate moments', featured: false,
-                        summary: 'Paket rias dan busana pengantin dengan detail manis untuk hari bahagia.',
-                        highlights: ['Kebaya akad & gaun resepsi', 'Fresh melati hijab premium', 'Hena, nail art & softlens'],
-                        details: [
-                            { title: 'Pengantin', items: ['Make up pengantin', '1 set kebaya akad & jas/beskap akad', '1 set gaun resepsi & jas', 'Fresh melati hijab premium', 'Free hena putih', 'Free nail art', 'Free new softlens'] }
-                        ]
-                    }
-                ]
+                packages: @json(config('wedding_faq.packages'))
             }));
         });
     </script>
@@ -456,6 +419,116 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             AOS.init({ duration: 750, once: true, offset: 70, easing: 'ease-out-cubic' });
+        });
+    </script>
+    <div x-data="weddingFaqAssistant" class="fixed bottom-5 right-5 z-50 sm:bottom-7 sm:right-7">
+        <section
+            x-cloak
+            x-show="open"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="translate-y-3 opacity-0"
+            x-transition:enter-end="translate-y-0 opacity-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="translate-y-0 opacity-100"
+            x-transition:leave-end="translate-y-3 opacity-0"
+            class="mb-3 flex h-[min(70vh,540px)] w-[calc(100vw-2.5rem)] max-w-[390px] flex-col overflow-hidden rounded-[1.5rem] border border-sage/40 bg-paper shadow-[0_24px_70px_rgba(46,76,106,.22)]"
+            role="dialog"
+            aria-label="Asisten FAQ Bunga Padi"
+        >
+            <header class="flex items-center justify-between bg-ink px-5 py-4 text-white">
+                <div>
+                    <p class="font-serif text-xl leading-none">Bunga Padi</p>
+                    <p class="mt-1 text-[10px] tracking-[.18em] text-white/75">AI WEDDING ASSISTANT</p>
+                </div>
+                <button type="button" @click="open = false" class="rounded-full p-2 text-white/80 transition hover:bg-white/10 hover:text-white" aria-label="Tutup chat">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+            </header>
+            <div x-ref="chatMessages" class="faq-chat-scroll flex-1 space-y-3 overflow-y-auto bg-white/70 p-4">
+                <template x-for="(entry, index) in messages" :key="index">
+                    <div class="flex" :class="entry.role === 'user' ? 'justify-end' : 'justify-start'">
+                        <p class="max-w-[88%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed"
+                            :class="entry.role === 'user' ? 'rounded-br-md bg-ink text-white' : 'rounded-bl-md border border-sage/25 bg-paper text-ink'"
+                            x-text="entry.text"></p>
+                    </div>
+                </template>
+                <div x-show="loading" class="flex justify-start" aria-live="polite">
+                    <div class="flex items-center gap-2 rounded-2xl rounded-bl-md border border-sage/25 bg-paper px-4 py-3 text-xs text-ink/70">
+                        <span class="flex gap-1" aria-hidden="true"><i class="h-1.5 w-1.5 animate-bounce rounded-full bg-blue"></i><i class="h-1.5 w-1.5 animate-bounce rounded-full bg-blue [animation-delay:120ms]"></i><i class="h-1.5 w-1.5 animate-bounce rounded-full bg-blue [animation-delay:240ms]"></i></span>
+                        Sedang menyiapkan jawaban...
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-sage/25 bg-paper p-3">
+                <div x-show="messages.length === 1" class="mb-3 flex flex-wrap gap-1.5">
+                    <template x-for="(question, index) in suggestions" :key="index">
+                        <button type="button" @click="send(question)" class="rounded-full border border-sage/50 px-2.5 py-1.5 text-[10px] leading-tight text-ink/80 transition hover:border-blue hover:bg-mist" x-text="question"></button>
+                    </template>
+                </div>
+                <form @submit.prevent="submit" class="flex items-end gap-2">
+                    <label class="sr-only" for="wedding-faq-message">Tulis pertanyaan</label>
+                    <textarea id="wedding-faq-message" x-model="draft" @keydown.enter.prevent="submit" rows="1" maxlength="1000" placeholder="Tulis pertanyaanmu..." class="max-h-24 min-h-11 flex-1 resize-none rounded-2xl border border-sage/35 bg-white px-4 py-3 text-sm text-ink outline-none placeholder:text-ink/40 focus:border-blue focus:ring-2 focus:ring-blue/10"></textarea>
+                    <button type="submit" :disabled="loading || !draft.trim()" class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-white transition hover:bg-blue disabled:cursor-not-allowed disabled:opacity-45" aria-label="Kirim pertanyaan">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Z"/><path d="M7 12h13"/></svg>
+                    </button>
+                </form>
+                <p class="mt-2 text-center text-[9px] text-ink/45">Jawaban AI dapat keliru. Konfirmasi detail dan jadwal melalui WhatsApp.</p>
+                <a href="https://wa.me/6281246238990" target="_blank" rel="noopener noreferrer" class="mt-1 block text-center text-[10px] font-semibold text-blue underline underline-offset-2 transition hover:text-ink">Hubungi admin via WhatsApp</a>
+            </div>
+        </section>
+        <button type="button" @click="open = !open" class="flex items-center gap-2 rounded-full bg-ink px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(46,76,106,.3)] transition hover:-translate-y-0.5 hover:bg-blue focus:outline-none focus:ring-4 focus:ring-blue/25" :aria-expanded="open.toString()" aria-label="Buka Tanya AI">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.86L4 20l3.8-.7A8.5 8.5 0 1 0 12 3.5Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+            Tanya AI
+        </button>
+    </div>
+    <script>
+        document.addEventListener('alpine:init', function () {
+            Alpine.data('weddingFaqAssistant', function () {
+                return {
+                    open: false,
+                    loading: false,
+                    draft: '',
+                    messages: [{ role: 'assistant', text: 'Halo! Saya siap membantu menjawab pertanyaan tentang layanan dan paket Bunga Padi. Ada yang ingin ditanyakan?' }],
+                    suggestions: ['Apa saja isi Diamond Package?', 'Apakah tersedia make up wisuda?', 'Bagaimana cara booking?'],
+                    async send(question) {
+                        if (this.loading || !question.trim()) return;
+
+                        const history = this.messages.slice(1).slice(-8).map(function (entry) {
+                            return { role: entry.role, text: entry.text };
+                        });
+                        this.messages.push({ role: 'user', text: question.trim() });
+                        this.loading = true;
+                        this.$nextTick(() => this.$refs.chatMessages.scrollTop = this.$refs.chatMessages.scrollHeight);
+
+                        try {
+                            const response = await fetch(@json(route('wedding-faq')), {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Accept': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                                },
+                                body: JSON.stringify({ message: question.trim(), history: history })
+                            });
+                            const data = await response.json();
+
+                            if (!response.ok) throw new Error(data.message || 'Maaf, jawaban belum tersedia. Silakan hubungi admin melalui WhatsApp.');
+                            this.messages.push({ role: 'assistant', text: data.answer });
+                        } catch (error) {
+                            this.messages.push({ role: 'assistant', text: error.message || 'Koneksi sedang bermasalah. Silakan coba lagi.' });
+                        } finally {
+                            this.loading = false;
+                            this.$nextTick(() => this.$refs.chatMessages.scrollTop = this.$refs.chatMessages.scrollHeight);
+                        }
+                    },
+                    submit() {
+                        const question = this.draft.trim();
+                        if (!question || this.loading) return;
+                        this.draft = '';
+                        this.send(question);
+                    }
+                };
+            });
         });
     </script>
 </body>
