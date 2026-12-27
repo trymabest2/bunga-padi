@@ -401,7 +401,7 @@
                         { title: 'Pelaminan Gebyok Floral', label: 'Dekorasi pelaminan', image: '/images/gallery/dekorasi-gebyok-floral.png', fit: 'landscape' }
                     ],
                     'Custom': [
-                        { title: 'Rias di Rumah', label: 'At home', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80' },
+                        { title: 'Rias di Rumah', label: 'At home', image: '/images/gallery/rias-di-rumah.png', fit: 'contain', rounded: true },
                         { title: 'Momen Personal', label: 'Custom', image: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=700&q=80' },
                         { title: 'Dekor Sesuai Cerita', label: 'Made for you', image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80' }
                     ]

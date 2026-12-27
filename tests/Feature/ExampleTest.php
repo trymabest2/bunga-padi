@@ -50,6 +50,7 @@ class ExampleTest extends TestCase
             ->assertSee('images/gallery/pelaminan-rustic.png')
             ->assertSee('images/gallery/wisuda-makeup.png')
             ->assertSee('images/gallery/yearbook.png')
+            ->assertSee('images/gallery/rias-di-rumah.png')
             ->assertSee('images/gallery/modelling.png')
             ->assertSee('Modelling')
             ->assertSee('Pelaminan Putih Floral')
